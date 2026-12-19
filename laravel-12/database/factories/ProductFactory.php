@@ -18,8 +18,9 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'image' => $this->faker->image(null, 640, 480, null, false),
-            'name' => $this->faker->word(),
+            'category_id' => null,
+            'image' => null,
+            'name' => ucfirst($this->faker->words(2, true)),
             'description' => $this->faker->sentence(),
             'price' => $this->faker->numberBetween(1000, 100000),
             'stock' => $this->faker->numberBetween(0, 100),

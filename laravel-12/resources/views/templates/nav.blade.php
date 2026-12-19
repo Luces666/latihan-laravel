@@ -189,7 +189,7 @@
     <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
         <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
+        <a href="{{ route('dashboard') }}" class="brand-link">
             <!--begin::Brand Image-->
             <img
                 src="{{ asset('assets/assets/img/AdminLTELogo.png')}}"
@@ -233,15 +233,18 @@
                 data-accordion="false"
                 id="navigation">
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>
                             Dashboard
                         </p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
+                @php
+                    $isMasterDataActive = request()->routeIs('members.*', 'categories.*', 'products.*', 'users.*');
+                @endphp
+                <li class="nav-item {{ $isMasterDataActive ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link {{ $isMasterDataActive ? 'active' : '' }}">
                         <i class="nav-icon bi bi-database"></i>
                         <p>
                             Master Data
@@ -250,42 +253,45 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./widgets/small-box.html" class="nav-link">
+                            <a href="{{ route('members.index') }}" class="nav-link {{ request()->routeIs('members.*') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Members</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./widgets/info-box.html" class="nav-link">
+                            <a href="{{ route('categories.index') }}" class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Categories</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ url('products') }}" class="nav-link">
+                            <a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./widgets/social.html" class="nav-link">
+                            <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Users</p>
                             </a>
                         </li>
                     </ul>
                 </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
+                @php
+                    $isTransactionsActive = request()->routeIs('orders.*');
+                @endphp
+                <li class="nav-item {{ $isTransactionsActive ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link {{ $isTransactionsActive ? 'active' : '' }}">
                         <i class="nav-icon bi bi-cash-coin"></i>
                         <p>
-                            Transactions    
+                            Transactions
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./layout/unfixed-sidebar.html" class="nav-link">
+                            <a href="{{ route('orders.index') }}" class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Order</p>
                             </a>
@@ -298,8 +304,11 @@
                         </li>
                     </ul>
                 </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
+                @php
+                    $isReportsActive = request()->routeIs('reports.transactions');
+                @endphp
+                <li class="nav-item {{ $isReportsActive ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link {{ $isReportsActive ? 'active' : '' }}">
                         <i class="nav-icon bi bi-clipboard-data"></i>
                         <p>
                             Reports
@@ -308,7 +317,7 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./UI/general.html" class="nav-link">
+                            <a href="{{ route('reports.transactions') }}" class="nav-link {{ request()->routeIs('reports.transactions') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Transactions</p>
                             </a>
